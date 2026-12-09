@@ -104,7 +104,7 @@ void printlist(){
 int search(int val){
 Node* temp=head;
 int index=0;
-while(temp->next!=NULL){
+while(temp!=NULL){
     if(temp->data==val){
         return index;
     }
@@ -112,6 +112,7 @@ while(temp->next!=NULL){
     index++;
 
 }
+return -1;
 }
 
 
@@ -136,6 +137,6 @@ int main(){
 
     ll.insert(507,0);
     ll.printlist();
-    cout<<ll.search(110);
+    cout<<ll.search(11);
 
 }
