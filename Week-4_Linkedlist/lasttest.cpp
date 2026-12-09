@@ -68,7 +68,7 @@ class List{
         delete tail;
         tail=temp;
     }
-
+// print all the node data
     void printlist(){
         Node* temp=head;
         while(temp!=NULL){
