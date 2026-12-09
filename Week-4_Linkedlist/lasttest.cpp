@@ -71,6 +71,13 @@ class List{
 
 
 void insert(int val,int pos){
+    if(pos<0){
+        return;
+}
+if(pos==0){
+    push_front(val);
+    return;
+}
     Node* newnode=new Node(val);
     Node* temp=head;
 
@@ -113,7 +120,7 @@ int main(){
     ll.pop_back();
     ll.printlist();
 
-    ll.insert(507,3);
+    ll.insert(507,0);
     ll.printlist();
 
 }
