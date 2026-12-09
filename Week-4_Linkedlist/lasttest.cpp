@@ -68,14 +68,29 @@ class List{
         delete tail;
         tail=temp;
     }
+
+
+void insert(int val,int pos){
+    Node* newnode=new Node(val);
+    Node* temp=head;
+
+    for(int i=0;i<pos-1;i++){
+        temp=temp->next;
+    }
+
+    
+    newnode->next=temp->next;
+    temp->next=newnode;
+
+}    
 // print all the node data
-    void printlist(){
+void printlist(){
         Node* temp=head;
         while(temp!=NULL){
             cout<<temp->data<<"->";
             temp=temp->next;
         }
-        cout<<"NULL";
+        cout<<"NULL"<<endl;
     }
 
 
@@ -96,6 +111,9 @@ int main(){
     ll.push_back(180);
     ll.pop_front();
     ll.pop_back();
+    ll.printlist();
+
+    ll.insert(507,3);
     ll.printlist();
 
 }
