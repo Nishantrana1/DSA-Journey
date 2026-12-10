@@ -1,43 +1,58 @@
 #include<bits/stdc++.h>
 using namespace std;
 
-
 class Node{
     public:
-    int data;
+    int data1;
     Node* next;
 
-
     Node(int val){
-        data=val;   
+        data1=val;
         next=NULL;
+
     }
 
 };
 
 class List{
-    private:
-    Node* head;
-    Node* tail;
+Node* head;
+Node* tail;
 
-    public:
+public:
+List(){
+    head=tail=NULL;
+}
+void push_front(int val){
 
-    List(){
-        head=tail=NULL;
+    Node* newnode=new Node(val);
+    if(head==NULL){
+
+        head=newnode;
+        tail=newnode;
     }
-    void push_front(int val){
-        Node* newNode= new Node(val);
-        if(head==NULL){
-            head=tail=newNode;
-            return;
-        }
+    else{
+        newnode->next=head;
+        head=newnode;
     }
+}
+void print(){
+    Node* temp=head;
+    while(temp!=NULL){
+        cout<<temp->data1<<" ";
+        temp=temp->next;
+    }
+    cout<<endl;
+}
+
 };
 
 
+
 int main(){
- 
-    List ll;
 
+List ll;
+ll.push_front(2);
+ll.push_front(4);
 
+ll.print();
 }
