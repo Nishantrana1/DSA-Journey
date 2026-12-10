@@ -35,6 +35,20 @@ void push_front(int val){
         head=newnode;
     }
 }
+
+void push_back(int val){
+Node* newnode=new Node(val);
+if(head==NULL){
+    head=tail=newnode;
+    return;
+}
+Node* temp=head;
+while(temp->next!=NULL){
+    temp=temp->next;
+}
+temp->next=newnode;
+}
+
 void print(){
     Node* temp=head;
     while(temp!=NULL){
@@ -53,6 +67,7 @@ int main(){
 List ll;
 ll.push_front(2);
 ll.push_front(4);
+ll.push_back(7);
 
 ll.print();
 }
