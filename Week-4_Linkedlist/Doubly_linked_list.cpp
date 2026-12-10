@@ -22,11 +22,38 @@ public:
 DoublyList(){
     head=tail=NULL;
 }
+void push_front(int val){
+    Node* newnode=new Node(val);
+    if(head==NULL){
+        head=tail=newnode;
+    }
+    else{
+        newnode->next=head;
+        head->prev=newnode;
+        head=newnode;
+    }
+
+}
+
+void print(){
+
+    Node* temp=head;
+    while(temp!=NULL){
+        cout<<temp->data<<" ";
+        temp=temp->next;
+    }
+}
+
 
 
 };
 
 
 int main(){
+DoublyList db;
+db.push_front(10);
+db.push_front(30);
+db.print();
+return 0;
 
 }
