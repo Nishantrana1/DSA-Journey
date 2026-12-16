@@ -6,18 +6,15 @@ using namespace std;
 
 
 int main(){
-unordered_map<string,int> mp;
+vector<int> arr={1,2,2,3,3,4,5,5,5,6,7,8,9};
+unordered_map<int,int> mp;
+for(int i=0;i<arr.size();i++){
+    mp[arr[i]]++;
 
-mp["Apple"]=120;
-mp["Banana"]=60;
-mp["orange"]=80;
-mp.insert({"mango",150});
-
-cout<<mp["orange"]<<endl;
-cout<<mp["mango"]<<endl;
-(mp.count("tomato")) ? cout<<"fount":cout<<"not fount";
-cout<<endl;
+}
 for(auto it: mp){
     cout<<it.first<<" "<<it.second<<endl;
 }
+return 0;
+
 }

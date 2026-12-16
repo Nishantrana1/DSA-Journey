@@ -1,85 +1,41 @@
-Day 1
+# Recursion & Backtracking
 
+This folder covers **recursion fundamentals**, **call stack & complexity analysis**, **recursive array/search problems**, and **backtracking**.
 
-what is recursion>
-well in simple word when a fucntion call itsself directly or indirectly to perform task same as loop 
+---
 
-to calculate the time complexity of recursion we need to do is 
-There are two ways
+## Core Concepts Learned
 
-1. Recurrence Relation
-2. TC= total number of recursion call * Work done in every call.
+### 1. What is Recursion?
+- Recursion is when a function calls itself directly or indirectly to solve smaller subproblems until it reaches a **base case**.
+- Every recursive solution needs:
+  1. **Base Case**: Condition where recursion stops (prevents infinite recursion / stack overflow).
+  2. **Recursive Case**: Breaking the problem into a smaller version of itself.
 
-For the space complexity There are always two methods
+### 2. Time & Space Complexity of Recursion
+- **Time Complexity (TC)**:
+  1. Using a **Recurrence Relation**.
+  2. `TC = Total number of recursive calls × Work done in each call`.
+- **Space Complexity (SC)**:
+  1. `SC = Depth of recursion tree × Memory in each call`.
+  2. `SC = Height of the call stack × Memory in each cell`.
 
-1. SC= depth of the Rec tree * mem in each cell
-2. SC= hight of the call stack * memory in each cell.
+### 3. Call Stack & Backtracking
+- Each recursive call is pushed onto the **call stack**. When a base case returns, execution unwinds back up the stack (**backtracking**).
+- In **Backtracking** (such as generating binary strings), we make a choice (`push_back('0')`), recurse deeper, and undo the choice (`pop_back()`) before trying the next option (`push_back('1')`).
+- Using a **helper function** (like `binsearch(nums, target, st, end)`) lets us pass extra state (`st`, `end`) while keeping LeetCode's required function signature clean.
 
-Day 2 and today we study about the stack call that teaches how the stack call work in a recurstion function
+---
 
-Day 4
-today i learn about the fabonacci series of number and solve a leetcode question (509)
+## Files Implemented
 
-if(n==0||n==1){
-        return n;
-    }
-    return fab(n-1)+fab(n-2);
-
-    we use this code for this
-
-    for calcuation the time complexity we use simple formula
-
-TC= number of call * work done in each call
-
-if n=4
-first pass the base case if(n==0||n==1)
-direct call to n=3 and n=2
-
-for n=3 to give call to n=2 and n=1
-
-and for n=2 it give call to n=1 and n=0
-
- at end which hit base case that will return the case case n value and goes backtracking
-
- it end with nth term value .
- 
-
- day 5 
-
- today we did this question in which we enter the value of n and then it will print all the binary number of n lenght
-
- void generateBinary(int index, int n, string &curr) {
-    if (index == n) {
-        cout << curr << endl;
-        return;
-    }
-
-    curr.push_back('0');
-    generateBinary(index + 1, n, curr);
-    curr.pop_back();
-
-    curr.push_back('1');
-    generateBinary(index + 1, n, curr);
-    curr.pop_back();
-}
-
-
-This program generates all binary strings of a fixed length using recursion and backtracking. Think of the string as being built **one position at a time from left to right**. At each position (`index`), the function has only two choices: put `0` or put `1`. The function `generateBinary` keeps a string `curr` that represents the part of the binary string we have built so far. When `index` becomes equal to `n`, it means the string has reached the required length, so the program prints `curr` and returns.
-
-The idea of backtracking comes from how choices are made and undone. First, the function adds `'0'` to the string and calls itself to fill the next position. When that recursive call finishes, the last character is removed using `pop_back()`. This step is important because it **undoes the previous choice**, allowing the function to try a different option. After removing `'0'`, the function adds `'1'` and again moves forward recursively. This same process repeats for every position in the string.
-
-By always making a choice, going deeper, and then undoing that choice, the function explores **all possible combinations** of `0` and `1`. Because each position has exactly two choices and the recursion stops exactly when the string length becomes `n`, every valid binary string of length `n` is generated once. In short, the program systematically tries every possible path, and backtracking ensures no choice affects the next one permanently.
-
-
-
-Day 6
-
-today we study about the binary search using the backtracking or we can say that recursion
-
-
-Day 7 
-
-did binary search using recursion finaly code is complete and working
-now again solving problem 704 but this time with recursion.
-
-we need the help of a helper function becuase in leetcode problem we only have array and target as funcation parameter but we need start and end value so we create a helper function.
+| File | Topic / Problem | Approach & Complexity |
+| :--- | :--- | :--- |
+| [first_recursion.cpp](./first_recursion.cpp) | Print `n` down to `1` | Prints `n` and calls `cal(n - 1)` until base case `n == 1` |
+| [sum_of_n_recursion.cpp](./sum_of_n_recursion.cpp) | Sum of first `n` numbers | Returns `n + add(n - 1)` with base case `n == 1` — $O(n)$ time & stack space |
+| [factorial_recursion.cpp](./factorial_recursion.cpp) | Factorial of `n` | Returns `n * factorial(n - 1)` with base case `n == 0 -> 1` — $O(n)$ |
+| [fibonacci_series.cpp](./fibonacci_series.cpp) | **Fibonacci Number** (LeetCode 509) | `fab(n - 1) + fab(n - 2)` with base cases `n == 0 \|\| n == 1` — $O(2^n)$ |
+| [sorted_array.cpp](./sorted_array.cpp) | Check if Array is Sorted | Checks `arr[n - 1] >= arr[n - 2] && sarr(arr, n - 1)` recursively |
+| [binary_string_length.cpp](./binary_string_length.cpp) | Generate All Binary Strings of Length `n` | Backtracking: append `'0'`, recurse, `pop_back()`, append `'1'`, recurse — $O(2^n)$ |
+| [binary_search.cpp](./binary_search.cpp) | **Binary Search** via Recursion (LeetCode 704) | Recursive `binsearch` helper with `st`, `end`, `mid` — $O(\log n)$ time & stack space |
+| [subset_recursion.cpp](./subset_recursion.cpp) | Subset Recursion *(starter file)* | Header boilerplate (`#include<iostream>`) ready for subset implementation |

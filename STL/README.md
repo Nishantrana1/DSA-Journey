@@ -1,92 +1,48 @@
-today we learn about the STL complete
+# C++ STL (Standard Template Library)
 
-first we learn about the List 
-what is list
-list is nothing but a doubly linked list which is not stored in contignous memory location. means that every value is stored different part of memory and connected using the point.
-every node in list is consist of 3 components
- [value | prev | next]
+This folder covers core **C++ STL containers** (`list`, `deque`, `map`, `multimap`, `unordered_map`, `set`, `unordered_set`), their internal data structures, time complexities, and applying `unordered_map` to LeetCode problems.
 
-it allow us to perform task from both side of list
- we can push_back
- we can push_front
- we can pop_back
- we can pop_front
+---
 
- every action is possible from both side
- but there is one limmitation in it that is it can do random access.
+## Containers Learned
 
- like in vector we can do  v[i]; or v.at[i].
- it list it is not possible due to pointer
+### 1. Sequence Containers
+- **`std::list`** (`#include <list>`):
+  - Implemented as a **doubly linked list** (non-contiguous memory; each node stores `[value | prev | next]`).
+  - Supports $O(1)$ `push_back`, `push_front`, `pop_back`, `pop_front`, plus `remove()`, `sort()`, and `reverse()`.
+  - Does **not** support random access (`l[i]` is not allowed).
+- **`std::deque`** (`#include <deque>`):
+  - Double-ended queue implemented as multiple contiguous memory blocks.
+  - Supports fast insertion/deletion at **both ends** (`push_back`, `push_front`) **and** random access (`d[i]`).
 
+### 2. Associative Containers (Sorted, Balanced Tree — $O(\log n)$)
+- **`std::map<K, V>`**:
+  - Stores unique keys in **sorted order** mapped to values. Assigning an existing key overwrites its value.
+  - Operations: `[]`, `insert()`, `emplace()`, `erase()`, `count()`, `find()`.
+- **`std::multimap<K, V>`**:
+  - Like `map`, but allows **duplicate keys** (solves key overwrite).
+- **`std::set<T>`**:
+  - Stores **unique** elements in **sorted order** using a self-balancing tree; elements are immutable once inserted.
+  - Common methods: `insert()`, `erase()`, `find()`, `count()`, `lower_bound()`, `upper_bound()`, `size()`, `empty()`, `clear()`.
 
- 2nd we learn about the deque
- what is a deque
-  
-a deque is absolute same as list but only difference is that Implemented as multiple contiguous blocks
+### 3. Unordered Containers (Hash Table — $O(1)$ Average)
+- **`std::unordered_map<K, V>`**:
+  - Stores key-value pairs in a hash table with no guaranteed order.
+  - $O(1)$ average time for insert, lookup, and erase.
+- **`std::unordered_set<T>`**:
+  - Stores unique elements in a hash table with no sorting; $O(1)$ average time for insert, search, and delete.
 
-Similar to a vector but optimized at both ends
+---
 
-it is very good in every single peramerter 
- 
- we can perform any action from both side of the deque 
- allow random access
- only middle inserction takes time.
- 
+## Files Implemented
 
- day 2 with Stl and today we learn about the map
-
- what is map
- map is a stl datatype that store data in a index based table where it store it's key and that keypoint to a value
-
- like  map<string,int> m; in this string is key type and int is value type like  "phone" 100 
-
- a simple map is sorted it's self which means all the items in the map arranged my character in alphabets
- the  map only store one key for one value if same key appear again then it over write the existing value
-
-
- second we study about the multimap that fix the overwrite problem.
- it can store multiple same key values
-
- 3rd we study about the unordered_map these are just like map but it store value as these are given 
- it don't have inbuild sort method
-  so inserting a newelement take only O(1) because it just insert at the end of table 
-  but in case of map it take 0(logn) because it has natural sort so it add and then sort again soo
-  there is nothing we can dooo..............
-
-
-
-  Day 3 guys
-
-today we learn about somethings 
-fist we learn about the Sets
-what is set ?
-set is container data structure that store only unique value, it has auto sorted propertly because i uses auto balance tree.
-set are imutable so you can't not change it's value.
-it take O(logn) for searching and inserting element due to it's sorting properties
-
-else everything is just like map all the fucntion are same as map.
-
-second we study about the unordered_set
-same as set but it is unordered which simply means it store value as it comes.
- no sorting nature.
- and it is effective for insercting , serach and delection of element 
- it store elemnet in hash table.
- it take O(1) time for every action.
-
-these are some of the most common used function in Set
-insert()
-erase()
-find()
-count()
-lower_bound()
-upper_bound()
-size()
-empty()
-clear()
- 
-
-
- day 3
-  today isolve  prblem (242 )
-  in which i use unordered_map to store and compare elements
-  
+| File | Container / Problem | Key Methods & Concepts Used |
+| :--- | :--- | :--- |
+| [list_stl.cpp](./list_stl.cpp) | `std::list<int>` | `push_back`, `push_front`, `remove`, `sort`, `reverse`, iterator traversal |
+| [deque_stl.cpp](./deque_stl.cpp) | `std::deque<int>` | `push_back`, `push_front`, `deque<int>::iterator` traversal |
+| [map_stl.cpp](./map_stl.cpp) | `std::map<string, int>` | `[]`, `insert`, `emplace`, `erase`, `count`, `find`, sorted key iteration |
+| [multimap_stl.cpp](./multimap_stl.cpp) | `std::multimap<string, int>` | Inserting duplicate keys (`"tv"`) and iterating with range-based `for` |
+| [unordered_map_stl.cpp](./unordered_map_stl.cpp) | `std::unordered_map<string, int>` | `[]`, `erase`, `find` in $O(1)$ average time |
+| [set_stl.cpp](./set_stl.cpp) | `std::set<int>` | `insert`, `lower_bound`, `erase`, `find`, `count`, `size` |
+| [unordered_set_stl.cpp](./unordered_set_stl.cpp) | `std::unordered_set<int>` | `insert` and unordered range-based traversal |
+| [leecode_q1.cpp](./leecode_q1.cpp) | **Valid Anagram** (LeetCode 242) | Uses `unordered_map<char, int>` to increment counts for `s` and decrement for `t` in $O(n)$ time |

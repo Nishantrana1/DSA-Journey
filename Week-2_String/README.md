@@ -1,134 +1,50 @@
-this folder contain only about the strings.
-Day 1:-
-first we learnd about the character array 
-what is a character array
-just like normal array , character array is used to store the character in a array but these can be use as variable
+# Week 2 — Strings & Character Arrays
 
-every character array shout end with \0 if it is done in manual 
-example char str ={'a','b','c'}; this is a normal character array with not ending with \0 so the compiler don't know where the string is ended
+This folder covers **C-style character arrays (`char[]`)**, **C++ `std::string`**, built-in string methods, and classic string DSA problems (including LeetCode solutions).
 
-char str ={'a','b','c','\0'}; this is correct version when cout hit \0 they know it is end of string
+---
 
-and for input of a string in character array we uses cin.getline(char,len,end!);
-without this normal cin only take character before the space but it can take any of this.
+## Core Concepts Learned
 
-now morst important part the String that requried #include <string>
- 
- these string are dynamic in nature which means it can change it's value in run time .
- | Feature         | `char[]` | `std::string` |
-| --------------- | -------- | ------------- |
-| Memory          | Manual   | Automatic     |
-| Null terminator | Required | Internal      |
-| Resizable       | ❌        | ✅             |
-| Length          | ❌        | ✅             |
-| Safe            | ❌        | ✅             |
-| Easy to use     | ❌        | ✅             |
-| Modern C++      | ❌        | ✅             |
+### 1. Character Arrays (`char[]`) vs. `std::string`
+- Every C-style string must end with the null character `'\0'` so loops and functions like `cout` or `strlen()` know where the string stops.
+- `std::string` (`#include <string>`) is dynamic, resizable at runtime, manages memory and `'\0'` internally, and provides rich helper methods.
 
+| Feature | `char[]` | `std::string` |
+| :--- | :--- | :--- |
+| Memory management | Manual | Automatic |
+| Null terminator (`'\0'`) | Required manually | Handled internally |
+| Resizable | No | Yes |
+| Built-in length/methods | Manual / `<cstring>` | `.size()`, `.length()`, etc. |
 
-this is a baisc difference table between them.
+### 2. Input & Useful String Methods
+- `getline(cin, str)` — reads a full line including spaces (unlike `cin >> str`, which stops at whitespace).
+- `s.size()` / `s.length()` — length of the string.
+- `s[i]` / `s.at(i)` — character access.
+- `s1 + s2` / `s.append(...)` — concatenation.
+- `s.insert(pos, val)` / `s.erase(pos, len)` / `s.pop_back()` / `s.clear()` — modification.
+- `s.find(part)` — returns the starting index of the first occurrence (or `string::npos` if not found).
+- `s1.compare(s2)` — compares two strings (`0` if equal).
+- `size_t` — unsigned type commonly used for string lengths and indices.
+- `to_string(num)` — converts an integer to `std::string`.
 
-there are multiple funtion of it 
-and for input we use getline
+---
 
-example.    getline(cin,string_name);
+## Files & Problems Implemented
 
+| File | Topic / Problem | Approach & Concepts Used |
+| :--- | :--- | :--- |
+| [c_string.cpp](./c_string.cpp) | C-style string length | Iterating `char str1[]` until `'\0'` to count length |
+| [string_first.cpp](./string_first.cpp) | `std::string` basics & `getline` | Concatenation, comparison, `.length()`, and `getline(cin, first)` |
+| [testing_string.cpp](./testing_string.cpp) | Word extraction practice | Using `while (i < n && s[i] != ' ')` to extract a word |
+| [reverse_string.cpp](./reverse_string.cpp) | **Reverse String** (LeetCode 344) | Two-pointer `swap` on `char[]` (commented) and `std::reverse()` on `std::string` |
+| [palindrome_string.cpp](./palindrome_string.cpp) | **Valid Palindrome** (LeetCode 125) | Two pointers (`st`, `end`), custom `isAlphaNum()`, and `tolower()` |
+| [occurence_remove.cpp](./occurence_remove.cpp) | **Remove All Occurrences of a Substring** (LeetCode 1910) | Loop using `s.find(part)` and `s.erase(pos, part.length())` |
+| [reverse_string_two.cpp](./reverse_string_two.cpp) | **Reverse Words in a String** (LeetCode 151) | Reverse entire string, then extract and reverse each individual word in $O(n)$ |
+| [compression_string.cpp](./compression_string.cpp) | **String Compression** (LeetCode 443) | In-place two-pointer compression on `vector<char>` using `to_string(fre)` |
 
-Day 2:-
- today we learn about the function of strings and solve a leetcode problem(344);
+---
 
- Funtions of strings are following:
-
-1.  s.size(); 
-    s.length(); // both used to find the size of string
-
-2.  s[i]
-    s.at[i] //use to access a character in string;
-
-3.  s3=s1+s2; // use to merge two string or we can say that cancatenation
-
-4. a.append(value); // insert charcter in the end of string.
-
-5. s.insert(postion,element); // insert character at a index value;
-
-6. s.clear() // use to clear the entire string.
-
-7. s.empty() // it check if the string is empty or not . 0=empty , 1=nonempty.
-
-8. s.erase(postion,lenght); // it remove multiple charcater from the postion we provide.
-
-9. s.pop_back(); // remove the last element of the character.
-
-10. s1.compare(s2); // it compare two strings 
-                    0= both are same, <0 means s1<s2, >0 means s1>s2.
-
-11. s.substring(postion,length); remember the last digit of lenght is not include if it end on a character which means it will not include.
-
-12. s.find("text") // used to find the text and it sill print the index value of it's first occurence.
-
-
- in the day 2 end just solve leetcode problem(125) and learn about some code.
- today i done chacking palandrome code.
- 
-
-Day 3 
-just create a remove occurence code in which a big string is given and a small string is given we mush remove all the occurence from the big string and return what left behind.
-
-just solve a leetcode problem 1910
-and try to solve 217 number problem but failed due to time expiry , it need optimized code which require hashmaping (i don't know hahahaha);
-
-but i learn something creazy today
-
-there are some creazy datatype that used for specific purposes
-1. size_t n=s.size(); // it can store big value and index value and only postive value good for address, index, size etx
-2. auto n=10; //compiler mind it detect automatically what is best for this variable;
-3. string:npos; // don't kknow much about this but it's meaning is "not found"
-
-
-Day 4 update.
-
-////
-
-day 4 complete with 1 dsa leetcode problem(151)
-
-in this problem i learn a lot of thing 
-first i learn about how we can use multiple loop and still key linear time complexty
-second we learn about how to reverse a string but the individual word is still same 
-example s="hello word"
-in reverse sting we get = "dorw olleh"
-but in this we get "word hello"
-
-how we achive this OK first we done is reverse the full sting 
-
-we get "dorw olleh"
-
-after that we run a loop until we get first space and store all the value in a new string
-
-new string = "dorw" after that we reverse this new string again 
-
-new string = "word"
-and at the end we add all this answer in a new string word by word
-
-but all this is happened in a single loop 
-but we use a nested loop inside this with same variable that main loop used
-
-
-day 5 update 
-today i solve problem (443)
- 
- this problem is string compression 
- means we have to reduce a string in a way that it cover less space in memory
-
- how can we do this there are multiple way to do this
-
- first is 
-
- if a character is repecting multiple time then we store that character and the number of time it is repeting
-
- example  vector<char> chars={'a','a','a','b','b'};
- in this a is 3 times and b is 2 time so we can write 
-
- a 3 b 2  this 
- so it is compressed form 
-
- 
+## Key Takeaways
+- Using **two pointers** (`st` and `end` or read index `i` and write index `ind`) keeps string reversal, palindrome checking, and compression in **$O(n)$ time** and **$O(1)$ extra space**.
+- In [reverse_string_two.cpp](./reverse_string_two.cpp), advancing the same index `i` inside an inner `while` loop still maintains overall **$O(n)$** linear time because each character is visited once.

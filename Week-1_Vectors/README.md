@@ -1,82 +1,57 @@
-till now we learn about the Vectors Datatype (Dynamic Array) 
-it change size aboutmatically
-we don't need to specify it's capacity it arrange it's self time to time with every incersion.
+# Week 1 — Vectors & Arrays
 
+This folder covers **C++ `std::vector` (Dynamic Arrays)**, **2D Arrays**, `<algorithm>` utilities, and foundational array problem-solving patterns.
 
-and we read about the vector function
+---
 
-1. size    vec.size()  use to find the size( number of element in the array)
-2. push_back     vec.push_back(Value)   use to add element at the end of array
-2. pop_back     vec.pop_back()   use to remove the end element form array
-3. first      vec.first()     shows the very first element of the array
-4. last     vec.last()         shows the last element of the array
-5. at       vec.at(i)         use to insert the elemt at index value(i)
+## Core Concepts Learned
 
+### 1. Static vs. Dynamic Memory Allocation
+- **Static allocation**: Memory size is fixed at compile time (e.g., `int arr[5] = {1, 2, 3, 4, 5};`).
+- **Dynamic allocation**: `std::vector` allocates memory at runtime and resizes automatically when elements are added.
+- **Size vs. Capacity**:
+  - `size()` = how many elements are currently stored in the vector.
+  - `capacity()` = how much memory is currently allocated before needing to resize.
+  - When `size == capacity` and `push_back()` is called, the vector allocates a larger block (typically doubling its capacity) and moves existing elements.
 
+### 2. Vector Operations & Iterators
+- `vec.size()` — returns the number of elements.
+- `vec.capacity()` — returns current allocated capacity.
+- `vec.push_back(val)` — appends an element to the end.
+- `vec.pop_back()` — removes the last element.
+- `vec.front()` / `vec.back()` — access the first and last elements.
+- `vec[i]` — direct index access.
+- **Range-based `for` loop** (`for (string i : names)`) — iterates directly over values instead of indices.
+- **Iterators** (`vector<int>::iterator it`) — traverse from `arr.begin()` to `arr.end()` using `*it`.
 
-and we learn about the Staic and Dynamic memory alloaction in the Vectors
+### 3. `<algorithm>` Functions
+- `sort(v.begin(), v.end())` — sorts in ascending order.
+- `sort(v.begin(), v.end(), greater<int>())` — sorts in descending order.
+- `binary_search(v.begin(), v.end(), target)` — returns `true`/`false` on a sorted range.
+- `*max_element(v.begin(), v.end())` — returns the largest element.
+- `*min_element(v.begin(), v.end())` — returns the smallest element.
+- `reverse(v.begin(), v.end())` — reverses the elements in place.
 
+---
 
- static means that memory is alloacted at the compile time of the program 
- example  int arr[5]={1,2,3,4,5,5};
+## Algorithms & Problems Implemented
 
+| File | Topic / Problem | Approach & Complexity |
+| :--- | :--- | :--- |
+| [Vector_first.cpp](./Vector_first.cpp) | Vector basics & fill constructor | Initialization (`{1,2,3,4,5}`, `vector<int> sec(4, 2)`), indexing |
+| [Vector_second.cpp](./Vector_second.cpp) | Range-based `for` loop | Iterating over `vector<string>` by value |
+| [Vector_functions.cpp](./Vector_functions.cpp) | Vector member functions | `size()`, `capacity()`, `front()`, `back()`, `push_back()` |
+| [iterator_vector.cpp](./iterator_vector.cpp) | Iterators & `max_element` | Using `vector<int>::iterator` with `begin()`/`end()` |
+| [vector_algo_function.cpp](./vector_algo_function.cpp) | STL `<algorithm>` practice | `sort`, `greater<int>()`, `binary_search`, `max_element`, `min_element`, `reverse` |
+| [max_subarray_sum.cpp](./max_subarray_sum.cpp) | Maximum Subarray Sum | Subarray generation ($n(n+1)/2$ total subarrays) and $O(n^2)$ nested-loop sum |
+| [kadane_algorithm.cpp](./kadane_algorithm.cpp) | **Kadane's Algorithm** | $O(n)$ time, $O(1)$ space — reset `currentSum = 0` whenever `currentSum < 0` |
+| [pair_sum.cpp](./pair_sum.cpp) | **Pair Sum** (sorted array) | Two-pointer technique (`st` and `end`) in $O(n)$ time |
+| [majority_element.cpp](./majority_element.cpp) | **Majority Element** (LeetCode 169) | Brute force $O(n^2)$ (commented) & sorting + frequency count in $O(n \log n)$ |
+| [2D_array.cpp](./2D_array.cpp) | 2D Array Traversal & Max Row Sum | Nested loops to search a target (commented) and compute max row sum |
 
- Dynamic means the memory is alloacted at the run time of the program 
- example vector<int> vec;
- vec.push_back(12);
+---
 
-
-
- we learn about the  basic difference between the size and Capacity of the vector
-
- size means how many number of element are present in the vector
-
- capacity means how much can be inserted inside it 
-
- if the size==capacity and we want to insert a new element then we add normal way but capacity double its size;
-
-
-We Learn about the max sub array of a array 
- 
- a subarray is the possible out come of the array 
-
- the total subarray formaula   = n*(n+1)/2
- example if a array is {1,2,3,4,5} then its sub array is 
- 1 12 123 1234 12345 
- 2 23 234 2345 
- 3 34 345 
- 4 45 
- 5
-
- we try give me Kadane's Algorithm 
- i don't fully understand it right now but i start a bit understanding it
- 
-
- we learn about eh kadane algorithm 
- how does it work and why it is different
-
- first it is used to find the maxsum of an subarray by 0(n) time complexity 
- insteed of using nested loop we use a single loop and use a condition that state that when sum of an subarray goes <0 then reset the currentsum 
- and try with next element don't include that past  elements
-
-
- just solve the 3rd problem related to arrays and now moving towords the Strings
- 
-
-today we Learn about the pair sum and majority element that is a important step for slow updating.
-
-
-
-today we learn about the function of <algorithm> and solve a problem
-the function i learn are following 
-1. sort(v.begin(),v.end()); for ascending order    
-2. sort(v.begin(),v.end(),greater<int>()); descending order
-3. *max_element(v.begin(),v.end());  for finding the largest number from an array
-4. *min_element(v.begin(),v.end());  for finding the smallest number from the array
-5. reverse(v.begin(),v.end()); for reverse the entire array
-6. bool found=binary_search(v.begin(),v.end()); for binary search
-
-and i solve a leetcode problem #1431 
-
-in few day i will start string which is one of the very important topic to learn.
-
+## Key Takeaways
+- **Kadane's Algorithm** reduces maximum subarray sum from $O(n^2)$ to $O(n)$ by dropping negative running prefixes (`if (currentSum < 0) currentSum = 0`).
+- **Two Pointers** on a sorted array solves Pair Sum in a single pass without nested loops.
+- **Sorting** often turns frequency/counting problems (like Majority Element) into a simple single linear scan.
