@@ -1,6 +1,6 @@
 # Week 5 — Stack
 
-This folder covers the **Stack** data structure (**LIFO — Last In, First Out**) implemented in three different ways (vector, linked list, and STL `std::stack`), as well as solving the **Stock Span Problem** using both brute force and an $O(n)$ monotonic stack.
+This folder covers the **Stack** data structure (**LIFO — Last In, First Out**) implemented in three different ways (vector, linked list, and STL `std::stack`), solving **Stock Span** and **Next Greater Element** with the **Monotonic Stack** pattern, plus Fibonacci series practice (`fibonacci_series.cpp`).
 
 ---
 
@@ -35,6 +35,15 @@ Given daily stock prices (e.g., `{100, 80, 60, 70, 60, 75, 85}`), the **span** o
   - If the stack becomes empty, `span[i] = i + 1`; otherwise `span[i] = i - st.top()`.
   - Push index `i` onto the stack. Each element is pushed and popped at most once — **$O(n)$ time** and **$O(n)$ space**.
 
+### 4. Next Greater Element (Right-to-Left Monotonic Stack)
+Given an array (e.g., `{6, 8, 0, 1, 3}`), find the first greater element to the right for each position (or `-1` if none exists):
+- Traverse from **right to left** (`arr.size() - 1` down to `0`).
+- Pop indices from `st` while `arr[i] > arr[st.top()]` so the stack keeps larger candidates on top.
+- If `st` is empty, `greater[i] = -1`; otherwise `greater[i] = arr[st.top()]`, then push `i` onto `st` — **$O(n)$ time** and **$O(n)$ space**.
+
+### 5. Fibonacci Series Practice (`fibonacci_series.cpp`)
+- Prints the first `n` Fibonacci numbers using **recursive `fab(n)`** (`fab(n - 1) + fab(n - 2)`), alongside a commented **iterative `series(n)`** version using `t1` and `t2` in $O(n)$ time and $O(1)$ space.
+
 ---
 
 ## Files Implemented
@@ -46,3 +55,5 @@ Given daily stock prices (e.g., `{100, 80, 60, 70, 60, 75, 85}`), the **span** o
 | [stack_using_std.cpp](./stack_using_std.cpp) | Built-in `std::stack<int>` | `s.push()`, `s.top()` |
 | [stock_span_using_vector.cpp](./stock_span_using_vector.cpp) | **Stock Span** (Brute Force) | Backward scan helper `prevh()` to find previous greater price — $O(n^2)$ |
 | [stock_span_using_stack.cpp](./stock_span_using_stack.cpp) | **Stock Span** (Monotonic Stack) | Index stack tracking previous greater element (`i - st.top()` / `i + 1`) — $O(n)$ |
+| [next_greater_element.cpp](./next_greater_element.cpp) | **Next Greater Element** | Right-to-left monotonic stack storing indices — $O(n)$ |
+| [fibonacci_series.cpp](./fibonacci_series.cpp) | **Fibonacci Series** (Iterative & Recursive) | Commented $O(n)$ iterative loop (`t1`, `t2`) and active recursive `fab(n)` series printer |
