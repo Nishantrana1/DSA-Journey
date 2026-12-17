@@ -21,6 +21,6 @@ int main(){
         k=1;
 
     }
-cout<<"the max ractange is "<<universemax<<" ";
+cout<<"the max rectangle is "<<universemax<<" ";
 return 0;
 }

@@ -1,6 +1,6 @@
 # Week 5 — Stack
 
-This folder covers the **Stack** data structure (**LIFO — Last In, First Out**) implemented in three different ways (vector, linked list, and STL `std::stack`), solving **Stock Span** and **Next Greater Element** with the **Monotonic Stack** pattern, plus Fibonacci series practice (`fibonacci_series.cpp`).
+This folder covers the **Stack** data structure (**LIFO — Last In, First Out**) implemented in three different ways (vector, linked list, and STL `std::stack`), solving **Stock Span**, **Next Greater Element**, and **Previous Smaller Element** with the **Monotonic Stack** pattern, **Largest Rectangle in Histogram** (brute force), plus Fibonacci series practice (`fibonacci_series.cpp`).
 
 ---
 
@@ -41,7 +41,18 @@ Given an array (e.g., `{6, 8, 0, 1, 3}`), find the first greater element to the 
 - Pop indices from `st` while `arr[i] > arr[st.top()]` so the stack keeps larger candidates on top.
 - If `st` is empty, `greater[i] = -1`; otherwise `greater[i] = arr[st.top()]`, then push `i` onto `st` — **$O(n)$ time** and **$O(n)$ space**.
 
-### 5. Fibonacci Series Practice (`fibonacci_series.cpp`)
+### 5. Previous Smaller Element (Left-to-Right Monotonic Stack)
+Given an array (e.g., `{3, 1, 0, 8, 6}`), find the nearest smaller element to the left for each position (or `-1` if none exists):
+- Traverse from **left to right** (`0` to `arr.size() - 1`) using a monotonic stack `st` of values.
+- Pop elements from `st` while `st.size() > 0 && arr[i] < st.top()` so only smaller candidates remain.
+- If `st` is empty, `smaller[i] = -1`; otherwise `smaller[i] = st.top()`, then push `arr[i]` onto `st` — **$O(n)$ time** and **$O(n)$ space**.
+
+### 6. Largest Rectangle in Histogram (Brute Force)
+Given bar heights (e.g., `{2, 1, 5, 6, 2, 3}`), find the area of the largest rectangle that can be formed in the histogram:
+- Fix each starting index `i` and expand right to `j` while tracking width `k` and the minimum height `minvar = min(minvar, arr[j])` in `[i, j]`.
+- Update `currentmax = max(currentmax, minvar * k)` and track the overall maximum in `universemax` — **$O(n^2)$ time** and **$O(1)$ space**.
+
+### 7. Fibonacci Series Practice (`fibonacci_series.cpp`)
 - Prints the first `n` Fibonacci numbers using **recursive `fab(n)`** (`fab(n - 1) + fab(n - 2)`), alongside a commented **iterative `series(n)`** version using `t1` and `t2` in $O(n)$ time and $O(1)$ space.
 
 ---
@@ -56,4 +67,6 @@ Given an array (e.g., `{6, 8, 0, 1, 3}`), find the first greater element to the 
 | [stock_span_using_vector.cpp](./stock_span_using_vector.cpp) | **Stock Span** (Brute Force) | Backward scan helper `prevh()` to find previous greater price — $O(n^2)$ |
 | [stock_span_using_stack.cpp](./stock_span_using_stack.cpp) | **Stock Span** (Monotonic Stack) | Index stack tracking previous greater element (`i - st.top()` / `i + 1`) — $O(n)$ |
 | [next_greater_element.cpp](./next_greater_element.cpp) | **Next Greater Element** | Right-to-left monotonic stack storing indices — $O(n)$ |
+| [prev_smaller_element.cpp](./prev_smaller_element.cpp) | **Previous Smaller Element** | Left-to-right monotonic stack storing values — $O(n)$ |
+| [Largest_Rectangle_in_Histogram.cpp](./Largest_Rectangle_in_Histogram.cpp) | **Largest Rectangle in Histogram** (Brute Force) | Nested range scan tracking running minimum height `minvar * k` — $O(n^2)$ |
 | [fibonacci_series.cpp](./fibonacci_series.cpp) | **Fibonacci Series** (Iterative & Recursive) | Commented $O(n)$ iterative loop (`t1`, `t2`) and active recursive `fab(n)` series printer |
