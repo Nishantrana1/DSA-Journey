@@ -61,5 +61,6 @@ int main() {
     cout << qu.front() << " ";
     qu.pop();
   }
+
   return 0;
 }
