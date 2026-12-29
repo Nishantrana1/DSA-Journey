@@ -41,7 +41,8 @@ Front (remove here)                         Back (add here)
 | :--- | :--- | :--- |
 | [first_code.cpp](first_code.cpp) | Queue using C++ built-in STL (`queue<int>`) | Working |
 | [Implement_queue_with_Linkedlist.cpp](Implement_queue_with_Linkedlist.cpp) | Queue built from scratch using a Linked List | Working |
-| [circular_queue.cpp](circular_queue.cpp) | Circular Queue placeholder | Currently contains only the text `git` (code not saved) |
+| [circular_queue.cpp](circular_queue.cpp) | Circular Queue using `vector<int>` and modulo wrap-around (`% cap`) | Working |
+| [implement_stack_using_queue.cpp](implement_stack_using_queue.cpp) | **Implement Stack using Queues** (LeetCode 225) with single `queue<int>` | Working |
 
 *(The `.exe` files are the compiled Windows programs generated from the `.cpp` files.)*
 
@@ -113,12 +114,40 @@ Here we build our own `queue` class from scratch using linked nodes.
 
 ---
 
-### C. `circular_queue.cpp` — Circular Queue
+### C. `circular_queue.cpp` — Circular Queue Using a Vector
 
 **What a Circular Queue is (in basic terms):**
-In a normal fixed-size array queue, when you remove items from the front, the empty spaces left behind get wasted. A **circular queue** connects the back of the array back to the front (like a circle), so new items can reuse those empty spaces.
+In a normal fixed-size array queue, when you remove items from the front, the empty spaces left behind get wasted. A **circular queue** connects the back of the array back to the front (like a circle) using modulo (`% cap`), so new items can reuse those empty spaces.
 
-> **Current status:** `circular_queue.cpp` on disk currently only contains the text `git`, so there is no implementation saved in it right now. (Once you save your circular queue code there, you can update this section with the exact details and output.)
+**How `circularqueue` works in the code:**
+- Uses a fixed-capacity `vector<int> arr(cap, -1)`, `f = 0` (front index), `rare = -1` (rear index), and `currentsize = 0`.
+- **`push(val)`:** If `currentsize == cap`, prints `"Queue is full"` and returns. Otherwise wraps `rare = (rare + 1) % cap`, stores `arr[rare] = val`, and increments `currentsize`.
+- **`pop()`:** If `currentsize == 0`, prints `"queue is Empty"` and returns. Otherwise advances `f = (f + 1) % cap` and decrements `currentsize`.
+- **`front()` / `empty()`:** Returns `arr[f]` and checks `currentsize == 0`.
+- In `main()`, creates `circularqueue obj(5)` and pushes 6 values (`10, 20, 30, 10, 20, 30`): the 6th push prints `"Queue is full"`, then the loop prints and pops all 5 elements.
+
+**Output:**
+```text
+Queue is full
+10 20 30 10 20
+```
+
+---
+
+### D. `implement_stack_using_queue.cpp` — Implement Stack Using a Single Queue (LeetCode 225)
+
+Here we implement a **LIFO Stack** (`MyStack`) using only a single **FIFO `queue<int> q`**:
+- **`push(x)` — $O(n)$:** Saves the current size `s = q.size()`, pushes `x` to the back, and then rotates all `s` previous elements from the front to the back (`q.push(q.front()); q.pop();`). This places the newest element `x` at the front of `q`.
+- **`pop()` — $O(1)$:** Saves `ans = q.front()`, calls `q.pop()`, and returns `ans`.
+- **`top()` — $O(1)$:** Returns `q.front()`.
+- **`empty()` — $O(1)$:** Returns `q.empty()`.
+
+In `main()`, after pushing `20, 10, 20, 30, 10, 20, 30`, `st.pop()` returns `30` and `st.top()` returns `20`.
+
+**Output:**
+```text
+3020
+```
 
 ---
 
@@ -143,7 +172,11 @@ g++ first_code.cpp -o first_code.exe
 g++ Implement_queue_with_Linkedlist.cpp -o Implement_queue_with_Linkedlist.exe
 .\Implement_queue_with_Linkedlist.exe
 
-# Circular Queue (once code is saved in circular_queue.cpp)
+# Circular Queue
 g++ circular_queue.cpp -o circular_queue.exe
 .\circular_queue.exe
+
+# Stack using Queue (LeetCode 225)
+g++ implement_stack_using_queue.cpp -o implement_stack_using_queue.exe
+.\implement_stack_using_queue.exe
 ```

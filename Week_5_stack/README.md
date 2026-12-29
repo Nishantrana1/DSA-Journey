@@ -1,6 +1,6 @@
 # Week 5 — Stack
 
-This folder covers the **Stack** data structure (**LIFO — Last In, First Out**) implemented in three different ways (vector, linked list, and STL `std::stack`), solving **Stock Span**, **Next Greater Element**, and **Previous Smaller Element** with the **Monotonic Stack** pattern, **Largest Rectangle in Histogram** (brute force), plus Fibonacci series practice (`fibonacci_series.cpp`).
+This folder covers the **Stack** data structure (**LIFO — Last In, First Out**) implemented in three different ways (vector, linked list, and STL `std::stack`), solving **Stock Span**, **Next Greater Element**, and **Previous Smaller Element** with the **Monotonic Stack** pattern, **Largest Rectangle in Histogram** (brute force), **Find the Celebrity** (stack elimination), plus Fibonacci series practice (`fibonacci_series.cpp`).
 
 ---
 
@@ -52,7 +52,15 @@ Given bar heights (e.g., `{2, 1, 5, 6, 2, 3}`), find the area of the largest rec
 - Fix each starting index `i` and expand right to `j` while tracking width `k` and the minimum height `minvar = min(minvar, arr[j])` in `[i, j]`.
 - Update `currentmax = max(currentmax, minvar * k)` and track the overall maximum in `universemax` — **$O(n^2)$ time** and **$O(1)$ space**.
 
-### 7. Fibonacci Series Practice (`fibonacci_series.cpp`)
+### 7. Find the Celebrity (`Find_celebrity.cpp`)
+Given an `n × n` `matrix` where `matrix[i][j] == 1` means person `i` knows person `j`:
+- Push all `n` person indices (`0` to `n - 1`) onto `stack<int> st`.
+- Repeatedly pop two people `i` and `j` while `st.size() > 1`:
+  - If `matrix[i][j] == 1`, `i` knows `j` so `i` cannot be the celebrity — push `j` back.
+  - Otherwise, `i` does not know `j` so `j` cannot be the celebrity — push `i` back.
+- The single remaining index `st.top()` is the candidate celebrity — **$O(n)$ time** and **$O(n)$ space**.
+
+### 8. Fibonacci Series Practice (`fibonacci_series.cpp`)
 - Prints the first `n` Fibonacci numbers using **recursive `fab(n)`** (`fab(n - 1) + fab(n - 2)`), alongside a commented **iterative `series(n)`** version using `t1` and `t2` in $O(n)$ time and $O(1)$ space.
 
 ---
@@ -68,5 +76,6 @@ Given bar heights (e.g., `{2, 1, 5, 6, 2, 3}`), find the area of the largest rec
 | [stock_span_using_stack.cpp](./stock_span_using_stack.cpp) | **Stock Span** (Monotonic Stack) | Index stack tracking previous greater element (`i - st.top()` / `i + 1`) — $O(n)$ |
 | [next_greater_element.cpp](./next_greater_element.cpp) | **Next Greater Element** | Right-to-left monotonic stack storing indices — $O(n)$ |
 | [prev_smaller_element.cpp](./prev_smaller_element.cpp) | **Previous Smaller Element** | Left-to-right monotonic stack storing values — $O(n)$ |
-| [Largest_Rectangle_in_Histogram.cpp](./Largest_Rectangle_in_Histogram.cpp) | **Largest Rectangle in Histogram** (Brute Force) | Nested range scan tracking running minimum height `minvar * k` — $O(n^2)$ |
+| [Largest_Rectangle_in_Histogram.cpp](./Largest_Rectangle_in_Histogram.cpp) | **Largest Rectangle in Histogram** (LeetCode 84, Brute Force) | Nested range scan tracking running minimum height `minvar * k` — $O(n^2)$ |
+| [Find_celebrity.cpp](./Find_celebrity.cpp) | **Find the Celebrity** | Pairwise elimination with `stack<int>` in $O(n)$ time |
 | [fibonacci_series.cpp](./fibonacci_series.cpp) | **Fibonacci Series** (Iterative & Recursive) | Commented $O(n)$ iterative loop (`t1`, `t2`) and active recursive `fab(n)` series printer |

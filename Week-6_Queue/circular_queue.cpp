@@ -30,6 +30,7 @@ public:
   void pop(){
     if( currentsize==0){
       cout<<"queue is Empty"<<endl;
+      return;
     }
     f=(f+1)%cap;
     currentsize--;
